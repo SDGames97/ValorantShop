@@ -3,17 +3,20 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0F1923">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Skin Vault">
-    <link rel="manifest" href="./manifest.json">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Valorant Skin Vault</title>
-    <link rel="apple-touch-icon" href="./icon.png">
 
+    <!-- APP ICON -->
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="icon" type="image/png" href="./icon.png">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 
     <script>
@@ -47,716 +50,966 @@
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
         }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
         .weapon-bg {
             background: radial-gradient(circle at center, rgba(255,70,85,0.12) 0%, rgba(15,25,35,0) 70%);
         }
-        .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 12px); }
+
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 12px);
+        }
     </style>
 </head>
 
 <body class="font-sans min-h-screen flex flex-col">
 
-<section id="login-screen" class="fixed inset-0 z-50 bg-val-dark flex flex-col items-center justify-center p-6">
-    <div class="w-full max-w-sm bg-val-card border border-val-border rounded-3xl p-6 shadow-2xl space-y-6">
-        <div class="text-center space-y-2">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-val-red/20 border border-val-red/40 flex items-center justify-center">
-                <i class="fa-solid fa-crosshairs text-3xl text-val-red"></i>
-            </div>
-            <h1 class="font-display text-3xl font-bold tracking-wide text-white uppercase">Valorant Skin Vault</h1>
-            <p class="text-xs text-val-muted">Alle Skins, Chromas, Finisher-Videos &amp; dein täglicher Shop</p>
-        </div>
+    <!-- LOGIN SCREEN -->
+    <section id="login-screen" class="fixed inset-0 z-50 bg-val-dark flex flex-col items-center justify-center p-6">
+        <div class="w-full max-w-sm bg-val-card border border-val-border rounded-3xl p-6 shadow-2xl space-y-6">
 
-        <form id="login-form" class="space-y-4">
-            <div>
-                <label class="block text-xs font-semibold text-val-muted mb-1">Riot ID (Name)</label>
-                <input id="riot-name" type="text" required placeholder="z.B. TenZ" class="w-full bg-val-dark border border-val-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-val-red transition">
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-xs font-semibold text-val-muted mb-1">Tag (#)</label>
-                    <input id="riot-tag" type="text" required placeholder="z.B. EUW" class="w-full bg-val-dark border border-val-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-val-red transition">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-val-red/20 border border-val-red/40 flex items-center justify-center">
+                    <i class="fa-solid fa-crosshairs text-3xl text-val-red"></i>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-val-muted mb-1">Region</label>
-                    <select id="riot-region" class="w-full bg-val-dark border border-val-border rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-val-red transition">
-                        <option value="EU">Europa (EU)</option>
-                        <option value="NA">Nordamerika (NA)</option>
-                        <option value="AP">Asien-Pazifik (AP)</option>
-                        <option value="KR">Korea (KR)</option>
-                    </select>
-                </div>
+
+                <h1 class="font-display text-3xl font-bold tracking-wide text-white uppercase">
+                    Valorant Skin Vault
+                </h1>
+
+                <p class="text-xs text-val-muted">
+                    Alle Skins, Chromas, Finisher-Videos &amp; dein täglicher Shop
+                </p>
             </div>
-            <button type="submit" class="w-full bg-val-red hover:bg-red-500 active:scale-[0.98] text-white font-display font-bold text-lg uppercase tracking-wider py-3.5 rounded-xl shadow-lg shadow-val-red/30 transition">
-                Anmelden &amp; Öffnen
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-val-muted mb-1">Riot ID (Name)</label>
+                    <input id="riot-name" type="text" required placeholder="z.B. TenZ"
+                        class="w-full bg-val-dark border border-val-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-val-red transition">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-val-muted mb-1">Tag (#)</label>
+                        <input id="riot-tag" type="text" required placeholder="z.B. EUW"
+                            class="w-full bg-val-dark border border-val-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-val-red transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-val-muted mb-1">Region</label>
+                        <select id="riot-region"
+                            class="w-full bg-val-dark border border-val-border rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-val-red transition">
+                            <option value="EU">Europa (EU)</option>
+                            <option value="NA">Nordamerika (NA)</option>
+                            <option value="AP">Asien-Pazifik (AP)</option>
+                            <option value="KR">Korea (KR)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-val-red hover:bg-red-500 active:scale-[0.98] text-white font-display font-bold text-lg uppercase tracking-wider py-3.5 rounded-xl shadow-lg shadow-val-red/30 transition">
+                    Anmelden &amp; Öffnen
+                </button>
+            </form>
+
+            <button id="guest-login-btn"
+                class="w-full bg-val-dark hover:bg-val-border/50 border border-val-border text-val-muted hover:text-white text-xs font-semibold py-3 rounded-xl transition">
+                Als Gast fortfahren (Demo)
             </button>
-        </form>
 
-        <button id="guest-login-btn" class="w-full bg-val-dark hover:bg-val-border/50 border border-val-border text-val-muted hover:text-white text-xs font-semibold py-3 rounded-xl transition">
-            Als Gast fortfahren (Demo)
-        </button>
-        <p class="text-[10px] text-center text-val-muted/80 leading-relaxed">
-            Nicht mit Riot Games verbunden. Daten &amp; Videos werden über valorant-api.com geladen.
-        </p>
-    </div>
-</section>
-
-<div id="main-app" class="hidden flex-col min-h-screen pb-20">
-    <header class="sticky top-0 z-30 bg-val-dark/95 backdrop-blur-lg border-b border-val-border px-4 pt-3 pb-3 space-y-3">
-        <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-val-red/20 border border-val-red/40 flex items-center justify-center">
-                    <i class="fa-solid fa-crosshairs text-val-red"></i>
-                </div>
-                <div>
-                    <h1 class="font-display text-lg font-bold tracking-wide text-white leading-none">SKIN VAULT</h1>
-                    <p id="header-user-info" class="text-[11px] text-val-muted mt-0.5 truncate max-w-[180px]">Gast#DEMO • EU</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <button id="open-filter-btn" class="w-9 h-9 rounded-xl bg-val-card border border-val-border flex items-center justify-center text-val-text hover:text-val-red transition" title="Stufen-Filter">
-                    <i class="fa-solid fa-sliders"></i>
-                </button>
-                <button id="logout-btn" class="w-9 h-9 rounded-xl bg-val-card border border-val-border flex items-center justify-center text-val-muted hover:text-white transition" title="Abmelden">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
-            </div>
-        </div>
-
-        <div id="search-container" class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-val-muted text-xs"></i>
-            <input id="search-input" type="text" placeholder="Skin oder Waffe suchen..." class="w-full bg-val-card border border-val-border rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-val-muted focus:outline-none focus:border-val-red transition">
-        </div>
-
-        <div id="weapon-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-    </header>
-
-    <div id="list-toolbar" class="px-4 py-3 flex items-center justify-between text-xs text-val-muted">
-        <span id="results-count">Lade Skins...</span>
-        <select id="sort-select" class="bg-transparent text-val-text font-medium focus:outline-none">
-            <option value="default" class="bg-val-card">Standard</option>
-            <option value="price-desc" class="bg-val-card">Preis: Hoch → Niedrig</option>
-            <option value="price-asc" class="bg-val-card">Preis: Niedrig → Hoch</option>
-            <option value="name-asc" class="bg-val-card">Name: A → Z</option>
-        </select>
-    </div>
-
-    <section id="shop-view" class="hidden px-4 py-3 space-y-4">
-        <div class="bg-val-card border border-val-border rounded-2xl p-4 flex items-center justify-between">
-            <div>
-                <p class="text-[11px] uppercase tracking-wider text-val-red font-semibold">Täglicher Shop</p>
-                <h2 id="shop-user-title" class="font-display text-2xl font-bold text-white leading-tight">Dein Shop</h2>
-                <p class="text-[11px] text-val-muted mt-0.5">4 Angebote • Täglich neu generiert</p>
-            </div>
-            <div class="text-right">
-                <span class="text-[10px] uppercase tracking-wider text-val-muted block">Reset in</span>
-                <span id="shop-countdown" class="font-display text-lg font-bold text-amber-400">--:--:--</span>
-            </div>
-        </div>
-        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        <div class="bg-val-card/60 border border-val-border rounded-xl p-3 text-[11px] text-val-muted leading-relaxed">
-            <i class="fa-solid fa-circle-info text-val-red mr-1.5"></i>
-            <strong class="text-val-text">Hinweis:</strong> Dies ist ein Demo-Shop und nicht dein echter persönlicher Riot-Shop.
+            <p class="text-[10px] text-center text-val-muted/80 leading-relaxed">
+                Hinweis: Nicht mit Riot Games verbunden. Daten &amp; Finisher-Videos werden live über
+                <span class="text-val-text">valorant-api.com</span> geladen.
+            </p>
         </div>
     </section>
 
-    <main class="px-4 flex-1">
-        <div id="skins-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-        <div id="load-more-container" class="hidden py-6 text-center">
-            <button id="load-more-btn" class="bg-val-card hover:bg-val-cardHover border border-val-border text-white text-xs font-semibold px-6 py-3 rounded-xl transition">
-                Mehr Skins laden
-            </button>
-        </div>
-    </main>
-</div>
+    <!-- HAUPT-APP -->
+    <div id="main-app" class="hidden flex-col min-h-screen pb-20">
 
-<nav id="bottom-nav" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-val-dark/95 backdrop-blur-lg border-t border-val-border safe-bottom">
-    <div class="grid grid-cols-4 h-16 max-w-lg mx-auto">
-        <button data-tab="all" class="nav-tab active flex flex-col items-center justify-center gap-1 text-val-red">
-            <i class="fa-solid fa-gun text-lg"></i>
-            <span class="text-[10px] font-semibold">Alle Skins</span>
-        </button>
-        <button data-tab="shop" class="nav-tab flex flex-col items-center justify-center gap-1 text-val-muted">
-            <i class="fa-solid fa-store text-lg"></i>
-            <span class="text-[10px] font-semibold">Mein Shop</span>
-        </button>
-        <button data-tab="favorites" class="nav-tab flex flex-col items-center justify-center gap-1 text-val-muted relative">
-            <i class="fa-solid fa-heart text-lg"></i>
-            <span class="text-[10px] font-semibold">Merkliste</span>
-            <span id="fav-count-badge" class="hidden absolute top-2 right-[25%] w-4 h-4 bg-val-red text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
-        </button>
-        <button data-tab="tiers" class="nav-tab flex flex-col items-center justify-center gap-1 text-val-muted">
-            <i class="fa-solid fa-gem text-lg"></i>
-            <span class="text-[10px] font-semibold">Stufen</span>
-        </button>
-    </div>
-</nav>
+        <header class="sticky top-0 z-30 bg-val-dark/95 backdrop-blur-lg border-b border-val-border px-4 pt-3 pb-3 space-y-3">
 
-<div id="filter-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center">
-    <div class="bg-val-dark border-t sm:border border-val-border w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-5">
-        <div class="flex items-center justify-between">
-            <h2 class="font-display text-xl font-bold text-white">Filter &amp; Stufen</h2>
-            <button id="close-filter-btn" class="w-8 h-8 rounded-full bg-val-card flex items-center justify-center text-val-muted hover:text-white">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-val-red/20 border border-val-red/40 flex items-center justify-center">
+                        <i class="fa-solid fa-crosshairs text-val-red"></i>
+                    </div>
 
-        <div class="space-y-2">
-            <p class="text-xs font-semibold text-val-muted uppercase tracking-wider">Skin-Stufe (Edition)</p>
-            <div id="tier-filter-list" class="grid grid-cols-2 gap-2">
-                <button data-tier="all" class="tier-btn bg-val-red text-white text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-red">Alle Stufen</button>
-                <button data-tier="Select Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Select (875 VP)</button>
-                <button data-tier="Deluxe Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Deluxe (1275 VP)</button>
-                <button data-tier="Premium Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Premium (1775 VP)</button>
-                <button data-tier="Exclusive Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Exclusive (2175+ VP)</button>
-                <button data-tier="Ultra Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Ultra (2475+ VP)</button>
+                    <div>
+                        <h1 class="font-display text-lg font-bold tracking-wide text-white leading-none">SKIN VAULT</h1>
+                        <p id="header-user-info" class="text-[11px] text-val-muted mt-0.5 truncate max-w-[180px]">
+                            Gast#DEMO • EU
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="open-filter-btn"
+                        class="w-9 h-9 rounded-xl bg-val-card border border-val-border flex items-center justify-center text-val-text hover:text-val-red transition"
+                        title="Stufen-Filter">
+                        <i class="fa-solid fa-sliders"></i>
+                    </button>
+
+                    <button id="logout-btn"
+                        class="w-9 h-9 rounded-xl bg-val-card border border-val-border flex items-center justify-center text-val-muted hover:text-white transition"
+                        title="Abmelden">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
             </div>
-        </div>
 
-        <div class="space-y-2">
-            <label class="flex items-center justify-between bg-val-card border border-val-border p-3 rounded-xl cursor-pointer">
-                <span class="text-xs font-semibold text-white">Nur Skins mit Farbvarianten (Chromas)</span>
-                <input id="only-chromas-toggle" type="checkbox" class="accent-val-red w-4 h-4">
-            </label>
-            <label class="flex items-center justify-between bg-val-card border border-val-border p-3 rounded-xl cursor-pointer">
-                <span class="text-xs font-semibold text-white">Nur Skins mit Finisher / Videos</span>
-                <input id="only-videos-toggle" type="checkbox" class="accent-val-red w-4 h-4">
-            </label>
-        </div>
-
-        <button id="apply-filter-btn" class="w-full bg-val-red hover:bg-red-500 text-white font-display font-bold text-lg uppercase py-3 rounded-xl transition">
-            Filter anwenden
-        </button>
-    </div>
-</div>
-
-<div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center">
-    <div class="bg-val-dark border-t sm:border border-val-border w-full max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden">
-        <div class="flex items-center justify-between px-4 py-3 border-b border-val-border shrink-0">
-            <div class="truncate pr-2">
-                <p id="detail-tier" class="text-[10px] font-bold uppercase tracking-wider text-val-red">Edition</p>
-                <h2 id="detail-title" class="font-display text-xl font-bold text-white truncate">Skin Name</h2>
+            <div id="search-container" class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-val-muted text-xs"></i>
+                <input id="search-input" type="text" placeholder="Skin oder Waffe suchen..."
+                    class="w-full bg-val-card border border-val-border rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-val-muted focus:outline-none focus:border-val-red transition">
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button id="detail-fav-btn" class="w-9 h-9 rounded-full bg-val-card border border-val-border flex items-center justify-center text-val-muted hover:text-val-red transition">
-                    <i class="fa-regular fa-heart"></i>
+
+            <div id="weapon-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </header>
+
+        <div id="list-toolbar" class="px-4 py-3 flex items-center justify-between text-xs text-val-muted">
+            <span id="results-count">Lade Skins...</span>
+
+            <select id="sort-select" class="bg-transparent text-val-text font-medium focus:outline-none">
+                <option value="default" class="bg-val-card">Standard</option>
+                <option value="price-desc" class="bg-val-card">Preis: Hoch → Niedrig</option>
+                <option value="price-asc" class="bg-val-card">Preis: Niedrig → Hoch</option>
+                <option value="name-asc" class="bg-val-card">Name: A → Z</option>
+            </select>
+        </div>
+
+        <!-- TÄGLICHER SHOP -->
+        <section id="shop-view" class="hidden px-4 py-3 space-y-4">
+            <div class="bg-val-card border border-val-border rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-val-red font-semibold">Täglicher Shop</p>
+                    <h2 id="shop-user-title" class="font-display text-2xl font-bold text-white leading-tight">Dein Shop</h2>
+                    <p class="text-[11px] text-val-muted mt-0.5">4 Angebote • Täglich neu generiert</p>
+                </div>
+
+                <div class="text-right">
+                    <span class="text-[10px] uppercase tracking-wider text-val-muted block">Reset in</span>
+                    <span id="shop-countdown" class="font-display text-lg font-bold text-amber-400">--:--:--</span>
+                </div>
+            </div>
+
+            <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <div class="bg-val-card/60 border border-val-border rounded-xl p-3 text-[11px] text-val-muted leading-relaxed">
+                <i class="fa-solid fa-circle-info text-val-red mr-1.5"></i>
+                <strong class="text-val-text">Hinweis:</strong>
+                Aus Sicherheitsgründen erlaubt Riot Games keinen Abruf des echten persönlichen Shops allein über Name &amp; #Tag.
+                Dieser Shop wird daher deterministisch für deine Riot ID und das heutige Datum erstellt.
+            </div>
+        </section>
+
+        <!-- SKIN GRID -->
+        <main class="px-4 flex-1">
+            <div id="skins-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+
+            <div id="load-more-container" class="hidden py-6 text-center">
+                <button id="load-more-btn"
+                    class="bg-val-card hover:bg-val-cardHover border border-val-border text-white text-xs font-semibold px-6 py-3 rounded-xl transition">
+                    Mehr Skins laden
                 </button>
-                <button id="close-detail-btn" class="w-9 h-9 rounded-full bg-val-card border border-val-border flex items-center justify-center text-val-muted hover:text-white transition">
+            </div>
+        </main>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav id="bottom-nav" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-val-dark/95 backdrop-blur-lg border-t border-val-border safe-bottom">
+        <div class="grid grid-cols-4 h-16 max-w-lg mx-auto">
+
+            <button data-tab="all" class="nav-tab active flex flex-col items-center justify-center gap-1 text-val-red">
+                <i class="fa-solid fa-gun text-lg"></i>
+                <span class="text-[10px] font-semibold">Alle Skins</span>
+            </button>
+
+            <button data-tab="shop" class="nav-tab flex flex-col items-center justify-center gap-1 text-val-muted">
+                <i class="fa-solid fa-store text-lg"></i>
+                <span class="text-[10px] font-semibold">Mein Shop</span>
+            </button>
+
+            <button data-tab="favorites" class="nav-tab flex flex-col items-center justify-center gap-1 text-val-muted relative">
+                <i class="fa-solid fa-heart text-lg"></i>
+                <span class="text-[10px] font-semibold">Merkliste</span>
+                <span id="fav-count-badge"
+                    class="hidden absolute top-2 right-[25%] w-4 h-4 bg-val-red text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+            </button>
+
+            <button data-tab="tiers" class="nav-tab flex flex-col items-center justify-center gap-1 text-val-muted">
+                <i class="fa-solid fa-gem text-lg"></i>
+                <span class="text-[10px] font-semibold">Stufen</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- FILTER MODAL -->
+    <div id="filter-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center">
+        <div class="bg-val-dark border-t sm:border border-val-border w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-5">
+
+            <div class="flex items-center justify-between">
+                <h2 class="font-display text-xl font-bold text-white">Filter &amp; Stufen</h2>
+                <button id="close-filter-btn" class="w-8 h-8 rounded-full bg-val-card flex items-center justify-center text-val-muted hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
+
+            <div class="space-y-2">
+                <p class="text-xs font-semibold text-val-muted uppercase tracking-wider">Skin-Stufe (Edition)</p>
+
+                <div id="tier-filter-list" class="grid grid-cols-2 gap-2">
+                    <button data-tier="all" class="tier-btn bg-val-red text-white text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-red">Alle Stufen</button>
+                    <button data-tier="Select Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Select (875 VP)</button>
+                    <button data-tier="Deluxe Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Deluxe (1275 VP)</button>
+                    <button data-tier="Premium Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Premium (1775 VP)</button>
+                    <button data-tier="Exclusive Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Exclusive (2175+ VP)</button>
+                    <button data-tier="Ultra Edition" class="tier-btn bg-val-card text-val-text text-xs font-semibold py-2.5 px-3 rounded-xl border border-val-border">Ultra (2475+ VP)</button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="flex items-center justify-between bg-val-card border border-val-border p-3 rounded-xl cursor-pointer">
+                    <span class="text-xs font-semibold text-white">Nur Skins mit Farbvarianten (Chromas)</span>
+                    <input id="only-chromas-toggle" type="checkbox" class="accent-val-red w-4 h-4">
+                </label>
+
+                <label class="flex items-center justify-between bg-val-card border border-val-border p-3 rounded-xl cursor-pointer">
+                    <span class="text-xs font-semibold text-white">Nur Skins mit Finisher / Videos</span>
+                    <input id="only-videos-toggle" type="checkbox" class="accent-val-red w-4 h-4">
+                </label>
+            </div>
+
+            <button id="apply-filter-btn"
+                class="w-full bg-val-red hover:bg-red-500 text-white font-display font-bold text-lg uppercase py-3 rounded-xl transition">
+                Filter anwenden
+            </button>
         </div>
+    </div>
 
-        <div class="overflow-y-auto p-4 space-y-5 flex-1">
-            <div class="relative bg-val-card border border-val-border rounded-2xl h-56 flex items-center justify-center overflow-hidden weapon-bg">
-                <img id="detail-image" src="" alt="Skin Vorschau" class="max-w-[90%] max-h-[85%] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.7)]">
-                <video id="detail-video" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
-                <button id="close-video-btn" class="hidden absolute top-2.5 right-2.5 bg-val-dark/90 border border-val-border text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                    <i class="fa-solid fa-image"></i> Bild zeigen
-                </button>
-                <span class="absolute bottom-2.5 right-2.5 bg-val-dark/90 border border-val-border px-3 py-1 rounded-lg flex items-center gap-1.5 text-sm font-display font-bold text-white">
-                    <span class="w-4 h-4 rounded-full bg-white text-val-dark flex items-center justify-center text-[9px] font-black">V</span>
-                    <span id="detail-price">1.775</span>
-                </span>
+    <!-- SKIN DETAIL MODAL -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center">
+        <div class="bg-val-dark border-t sm:border border-val-border w-full max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden">
+
+            <div class="flex items-center justify-between px-4 py-3 border-b border-val-border shrink-0">
+                <div class="truncate pr-2">
+                    <p id="detail-tier" class="text-[10px] font-bold uppercase tracking-wider text-val-red">Edition</p>
+                    <h2 id="detail-title" class="font-display text-xl font-bold text-white truncate">Skin Name</h2>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="detail-fav-btn" class="w-9 h-9 rounded-full bg-val-card border border-val-border flex items-center justify-center text-val-muted hover:text-val-red transition">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                    <button id="close-detail-btn" class="w-9 h-9 rounded-full bg-val-card border border-val-border flex items-center justify-center text-val-muted hover:text-white transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
             </div>
 
-            <div id="chromas-section" class="space-y-2.5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-val-muted flex items-center gap-2">
-                    <i class="fa-solid fa-palette text-val-red"></i> Freischaltbare Farben (Chromas)
-                </h3>
-                <div id="detail-chromas" class="flex flex-wrap gap-2"></div>
-            </div>
+            <div class="overflow-y-auto p-4 space-y-5 flex-1">
 
-            <div id="levels-section" class="space-y-2.5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-val-muted flex items-center gap-2">
-                    <i class="fa-solid fa-bolt text-val-red"></i> Stufen, Finisher &amp; Videos
-                </h3>
-                <div id="detail-levels" class="space-y-2"></div>
+                <div class="relative bg-val-card border border-val-border rounded-2xl h-56 flex items-center justify-center overflow-hidden weapon-bg">
+                    <img id="detail-image" src="" alt="Skin Vorschau"
+                        class="max-w-[90%] max-h-[85%] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.7)]">
+
+                    <video id="detail-video" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
+
+                    <button id="close-video-btn"
+                        class="hidden absolute top-2.5 right-2.5 bg-val-dark/90 border border-val-border text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <i class="fa-solid fa-image"></i> Bild zeigen
+                    </button>
+
+                    <span id="detail-price-badge"
+                        class="absolute bottom-2.5 right-2.5 bg-val-dark/90 border border-val-border px-3 py-1 rounded-lg flex items-center gap-1.5 text-sm font-display font-bold text-white">
+                        <span class="w-4 h-4 rounded-full bg-white text-val-dark flex items-center justify-center text-[9px] font-black">V</span>
+                        <span id="detail-price">1.775</span>
+                    </span>
+                </div>
+
+                <div id="chromas-section" class="space-y-2.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-val-muted flex items-center gap-2">
+                        <i class="fa-solid fa-palette text-val-red"></i> Freischaltbare Farben (Chromas)
+                    </h3>
+                    <div id="detail-chromas" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="levels-section" class="space-y-2.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-val-muted flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-val-red"></i> Stufen, Finisher &amp; Videos
+                    </h3>
+                    <div id="detail-levels" class="space-y-2"></div>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<script>
-const state = {
-    user: null,
-    allSkins: [],
-    filteredSkins: [],
-    displayedCount: 24,
-    activeTab: 'all',
-    weaponFilter: 'all',
-    tierFilter: 'all',
-    onlyChromas: false,
-    onlyVideos: false,
-    searchQuery: '',
-    sortBy: 'default',
-    favorites: JSON.parse(localStorage.getItem('val_favs') || '[]'),
-    selectedSkin: null
-};
+    <script>
+        // APP STATE
+        const state = {
+            user: null,
+            allSkins: [],
+            filteredSkins: [],
+            displayedCount: 24,
+            activeTab: 'all',
+            weaponFilter: 'all',
+            tierFilter: 'all',
+            onlyChromas: false,
+            onlyVideos: false,
+            searchQuery: '',
+            sortBy: 'default',
+            favorites: JSON.parse(localStorage.getItem('val_favs') || '[]'),
+            selectedSkin: null
+        };
 
-const TIER_MAP = {
-    '12683d76-48d7-84a3-4e09-6985794f0445': { name: 'Select Edition', price: 875, color: '#5A9FE2' },
-    '0cebb8be-46d7-c12a-d306-e9907bfc5a25': { name: 'Deluxe Edition', price: 1275, color: '#009587' },
-    '60bca009-4182-7998-dee7-b8a2558dc369': { name: 'Premium Edition', price: 1775, color: '#D1548D' },
-    'e046854e-406c-37f4-6607-19a9ba8426fc': { name: 'Exclusive Edition', price: 2175, color: '#F5955B' },
-    '411e4a55-4e59-7757-41f0-86a53f101bb5': { name: 'Ultra Edition', price: 2475, color: '#FAD663' }
-};
+        const TIER_MAP = {
+            '12683d76-48d7-84a3-4e09-6985794f0445': { name: 'Select Edition', price: 875, color: '#5A9FE2' },
+            '0cebb8be-46d7-c12a-d306-e9907bfc5a25': { name: 'Deluxe Edition', price: 1275, color: '#009587' },
+            '60bca009-4182-7998-dee7-b8a2558dc369': { name: 'Premium Edition', price: 1775, color: '#D1548D' },
+            'e046854e-406c-37f4-6607-19a9ba8426fc': { name: 'Exclusive Edition', price: 2175, color: '#F5955B' },
+            '411e4a55-4e59-7757-41f0-86a53f101bb5': { name: 'Ultra Edition', price: 2475, color: '#FAD663' }
+        };
 
-const WEAPON_LIST = ['Alle', 'Vandal', 'Phantom', 'Operator', 'Sheriff', 'Ghost', 'Classic', 'Spectre', 'Guardian', 'Marshal', 'Outlaw', 'Odin', 'Nahkampf'];
+        const WEAPON_LIST = [
+            'Alle', 'Vandal', 'Phantom', 'Operator', 'Sheriff', 'Ghost',
+            'Classic', 'Spectre', 'Guardian', 'Marshal', 'Outlaw', 'Odin', 'Nahkampf'
+        ];
 
-const loginScreen = document.getElementById('login-screen');
-const mainApp = document.getElementById('main-app');
-const bottomNav = document.getElementById('bottom-nav');
-const filterModal = document.getElementById('filter-modal');
-const detailModal = document.getElementById('detail-modal');
-const detailImg = document.getElementById('detail-image');
-const detailVideo = document.getElementById('detail-video');
-const closeVideoBtn = document.getElementById('close-video-btn');
+        // DOM REFERENZEN
+        const loginScreen = document.getElementById('login-screen');
+        const mainApp = document.getElementById('main-app');
+        const bottomNav = document.getElementById('bottom-nav');
+        const filterModal = document.getElementById('filter-modal');
+        const detailModal = document.getElementById('detail-modal');
+        const detailImg = document.getElementById('detail-image');
+        const detailVideo = document.getElementById('detail-video');
+        const closeVideoBtn = document.getElementById('close-video-btn');
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderWeaponChips();
-    updateFavBadge();
+        // INIT & EVENTS
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWeaponChips();
+            updateFavBadge();
 
-    document.getElementById('login-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const name = document.getElementById('riot-name').value.trim();
-        const tag = document.getElementById('riot-tag').value.replace('#', '').trim();
-        const region = document.getElementById('riot-region').value;
-        if (!name || !tag) return;
-        enterApp({ name, tag, region });
-    });
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
 
-    document.getElementById('guest-login-btn').addEventListener('click', () => {
-        enterApp({ name: 'Gast', tag: 'DEMO', region: 'EU' });
-    });
+                const name = document.getElementById('riot-name').value.trim();
+                const tag = document.getElementById('riot-tag').value.replace('#', '').trim();
+                const region = document.getElementById('riot-region').value;
 
-    document.getElementById('logout-btn').addEventListener('click', () => {
-        mainApp.classList.add('hidden');
-        mainApp.classList.remove('flex');
-        bottomNav.classList.add('hidden');
-        loginScreen.classList.remove('hidden');
-    });
+                if (!name || !tag) return;
 
-    document.getElementById('search-input').addEventListener('input', e => {
-        state.searchQuery = e.target.value.toLowerCase();
-        state.displayedCount = 24;
-        applyFilters();
-    });
-
-    document.getElementById('sort-select').addEventListener('change', e => {
-        state.sortBy = e.target.value;
-        applyFilters();
-    });
-
-    document.getElementById('load-more-btn').addEventListener('click', () => {
-        state.displayedCount += 24;
-        renderSkins();
-    });
-
-    document.getElementById('open-filter-btn').addEventListener('click', () => filterModal.classList.remove('hidden'));
-    document.getElementById('close-filter-btn').addEventListener('click', () => filterModal.classList.add('hidden'));
-
-    document.querySelectorAll('.tier-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.tier-btn').forEach(b => {
-                b.classList.remove('bg-val-red', 'text-white', 'border-val-red');
-                b.classList.add('bg-val-card', 'text-val-text', 'border-val-border');
+                enterApp({ name, tag, region });
             });
-            btn.classList.remove('bg-val-card', 'text-val-text', 'border-val-border');
-            btn.classList.add('bg-val-red', 'text-white', 'border-val-red');
-            state.tierFilter = btn.dataset.tier;
-        });
-    });
 
-    document.getElementById('apply-filter-btn').addEventListener('click', () => {
-        state.onlyChromas = document.getElementById('only-chromas-toggle').checked;
-        state.onlyVideos = document.getElementById('only-videos-toggle').checked;
-        filterModal.classList.add('hidden');
-        state.displayedCount = 24;
-        applyFilters();
-    });
+            document.getElementById('guest-login-btn').addEventListener('click', () => {
+                enterApp({ name: 'Gast', tag: 'DEMO', region: 'EU' });
+            });
 
-    document.getElementById('close-detail-btn').addEventListener('click', closeDetailModal);
-    closeVideoBtn.addEventListener('click', stopVideo);
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                mainApp.classList.add('hidden');
+                mainApp.classList.remove('flex');
+                bottomNav.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+            });
 
-    document.getElementById('detail-fav-btn').addEventListener('click', () => {
-        if (state.selectedSkin) toggleFavorite(state.selectedSkin.uuid);
-    });
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value.toLowerCase();
+                state.displayedCount = 24;
+                applyFilters();
+            });
 
-    document.querySelectorAll('.nav-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            const target = tab.dataset.tab;
-            if (target === 'tiers') {
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                applyFilters();
+            });
+
+            document.getElementById('load-more-btn').addEventListener('click', () => {
+                state.displayedCount += 24;
+                renderSkins();
+            });
+
+            // FILTER MODAL
+            document.getElementById('open-filter-btn').addEventListener('click', () => {
                 filterModal.classList.remove('hidden');
+            });
+
+            document.getElementById('close-filter-btn').addEventListener('click', () => {
+                filterModal.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.tier-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tier-btn').forEach(b => {
+                        b.classList.remove('bg-val-red', 'text-white', 'border-val-red');
+                        b.classList.add('bg-val-card', 'text-val-text', 'border-val-border');
+                    });
+
+                    btn.classList.remove('bg-val-card', 'text-val-text', 'border-val-border');
+                    btn.classList.add('bg-val-red', 'text-white', 'border-val-red');
+
+                    state.tierFilter = btn.dataset.tier;
+                });
+            });
+
+            document.getElementById('apply-filter-btn').addEventListener('click', () => {
+                state.onlyChromas = document.getElementById('only-chromas-toggle').checked;
+                state.onlyVideos = document.getElementById('only-videos-toggle').checked;
+
+                filterModal.classList.add('hidden');
+                state.displayedCount = 24;
+                applyFilters();
+            });
+
+            // DETAIL MODAL
+            document.getElementById('close-detail-btn').addEventListener('click', closeDetailModal);
+            closeVideoBtn.addEventListener('click', stopVideo);
+
+            document.getElementById('detail-fav-btn').addEventListener('click', () => {
+                if (!state.selectedSkin) return;
+                toggleFavorite(state.selectedSkin.uuid);
+            });
+
+            // BOTTOM NAVIGATION
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+
+                    if (target === 'tiers') {
+                        filterModal.classList.remove('hidden');
+                        return;
+                    }
+
+                    document.querySelectorAll('.nav-tab').forEach(t => {
+                        t.classList.remove('active', 'text-val-red');
+                        t.classList.add('text-val-muted');
+                    });
+
+                    tab.classList.add('active', 'text-val-red');
+                    tab.classList.remove('text-val-muted');
+
+                    state.activeTab = target;
+                    state.displayedCount = 24;
+
+                    const isShop = target === 'shop';
+
+                    document.getElementById('shop-view').classList.toggle('hidden', !isShop);
+                    document.getElementById('list-toolbar').classList.toggle('hidden', isShop);
+                    document.querySelector('main').classList.toggle('hidden', isShop);
+
+                    if (isShop) {
+                        renderDailyShop();
+                    } else {
+                        applyFilters();
+                    }
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        });
+
+        function enterApp(user) {
+            state.user = user;
+
+            document.getElementById('header-user-info').textContent =
+                `${user.name}#${user.tag} • ${user.region}`;
+
+            document.getElementById('shop-user-title').textContent =
+                `${user.name}#${user.tag}`;
+
+            loginScreen.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            mainApp.classList.add('flex');
+            bottomNav.classList.remove('hidden');
+
+            startShopCountdown();
+
+            if (state.allSkins.length === 0) {
+                fetchSkins();
+            } else if (state.activeTab === 'shop') {
+                renderDailyShop();
+            }
+        }
+
+        // API LADEN – KEIN OFFLINE-CACHE
+        async function fetchSkins() {
+            const countEl = document.getElementById('results-count');
+            countEl.textContent = 'Lade Valorant Skins...';
+
+            try {
+                const res = await fetch('https://valorant-api.com/v1/weapons/skins?language=de-DE');
+
+                if (!res.ok) {
+                    throw new Error('API-Anfrage fehlgeschlagen');
+                }
+
+                const json = await res.json();
+
+                state.allSkins = (json.data || [])
+                    .filter(s =>
+                        s.displayIcon &&
+                        !s.displayName.toLowerCase().includes('standard') &&
+                        !s.displayName.toLowerCase().includes('random')
+                    )
+                    .map(s => {
+                        const tier = TIER_MAP[s.contentTierUuid] || {
+                            name: 'Standard / Battlepass',
+                            price: 0,
+                            color: '#8B9BB4'
+                        };
+
+                        const hasVideo =
+                            (s.levels || []).some(l => l.streamedVideo) ||
+                            (s.chromas || []).some(c => c.streamedVideo);
+
+                        return {
+                            uuid: s.uuid,
+                            name: s.displayName,
+                            image: s.displayIcon,
+                            tierName: tier.name,
+                            tierColor: tier.color,
+                            price: tier.price,
+                            chromas: s.chromas || [],
+                            levels: s.levels || [],
+                            hasVideo
+                        };
+                    });
+
+                applyFilters();
+
+                if (state.activeTab === 'shop') {
+                    renderDailyShop();
+                }
+
+            } catch (err) {
+                console.error('Fehler beim Laden der Skins:', err);
+                countEl.textContent = 'Skins konnten nicht geladen werden. Bitte versuche es erneut.';
+            }
+        }
+
+        // WAFFENFILTER
+        function renderWeaponChips() {
+            const container = document.getElementById('weapon-chips');
+
+            container.innerHTML = WEAPON_LIST.map((w, i) => `
+                <button data-weapon="${w === 'Alle' ? 'all' : w}"
+                    class="weapon-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${i === 0
+                        ? 'bg-val-red text-white border-val-red'
+                        : 'bg-val-card text-val-muted border-val-border hover:text-white'}">
+                    ${w}
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.weapon-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    container.querySelectorAll('.weapon-chip').forEach(c => {
+                        c.classList.remove('bg-val-red', 'text-white', 'border-val-red');
+                        c.classList.add('bg-val-card', 'text-val-muted', 'border-val-border');
+                    });
+
+                    chip.classList.remove('bg-val-card', 'text-val-muted', 'border-val-border');
+                    chip.classList.add('bg-val-red', 'text-white', 'border-val-red');
+
+                    state.weaponFilter = chip.dataset.weapon;
+                    state.displayedCount = 24;
+
+                    applyFilters();
+                });
+            });
+        }
+
+        // FILTER & RENDER
+        function applyFilters() {
+            let list = [...state.allSkins];
+
+            if (state.activeTab === 'favorites') {
+                list = list.filter(s => state.favorites.includes(s.uuid));
+            }
+
+            if (state.weaponFilter !== 'all') {
+                const wf = state.weaponFilter.toLowerCase();
+
+                if (wf === 'nahkampf') {
+                    list = list.filter(s =>
+                        s.name.toLowerCase().includes('messer') ||
+                        s.name.toLowerCase().includes('klinge') ||
+                        s.name.toLowerCase().includes('axt') ||
+                        s.name.toLowerCase().includes('karambit') ||
+                        s.name.toLowerCase().includes('butterfly') ||
+                        s.name.toLowerCase().includes('schwert')
+                    );
+                } else {
+                    list = list.filter(s => s.name.toLowerCase().includes(wf));
+                }
+            }
+
+            if (state.tierFilter !== 'all') {
+                list = list.filter(s => s.tierName === state.tierFilter);
+            }
+
+            if (state.onlyChromas) {
+                list = list.filter(s => s.chromas.length > 1);
+            }
+
+            if (state.onlyVideos) {
+                list = list.filter(s => s.hasVideo);
+            }
+
+            if (state.searchQuery) {
+                list = list.filter(s => s.name.toLowerCase().includes(state.searchQuery));
+            }
+
+            if (state.sortBy === 'price-desc') {
+                list.sort((a, b) => b.price - a.price);
+            }
+
+            if (state.sortBy === 'price-asc') {
+                list.sort((a, b) => a.price - b.price);
+            }
+
+            if (state.sortBy === 'name-asc') {
+                list.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            state.filteredSkins = list;
+            renderSkins();
+        }
+
+        function renderSkins() {
+            const grid = document.getElementById('skins-grid');
+            const countEl = document.getElementById('results-count');
+            const loadMoreContainer = document.getElementById('load-more-container');
+
+            countEl.textContent = `${state.filteredSkins.length} Skins gefunden`;
+
+            if (state.filteredSkins.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-val-muted text-sm">
+                        Keine Skins gefunden.
+                    </div>
+                `;
+
+                loadMoreContainer.classList.add('hidden');
                 return;
             }
 
-            document.querySelectorAll('.nav-tab').forEach(t => {
-                t.classList.remove('active', 'text-val-red');
-                t.classList.add('text-val-muted');
-            });
+            const slice = state.filteredSkins.slice(0, state.displayedCount);
 
-            tab.classList.add('active', 'text-val-red');
-            tab.classList.remove('text-val-muted');
-            state.activeTab = target;
-            state.displayedCount = 24;
+            grid.innerHTML = slice.map(skin => {
+                const isFav = state.favorites.includes(skin.uuid);
 
-            const isShop = target === 'shop';
-            document.getElementById('shop-view').classList.toggle('hidden', !isShop);
-            document.getElementById('list-toolbar').classList.toggle('hidden', isShop);
-            document.querySelector('main').classList.toggle('hidden', isShop);
+                return `
+                    <article onclick="openSkinDetail('${skin.uuid}')"
+                        class="bg-val-card hover:bg-val-cardHover active:scale-[0.98] border border-val-border rounded-2xl overflow-hidden flex flex-col justify-between transition cursor-pointer">
 
-            if (isShop) renderDailyShop();
-            else applyFilters();
+                        <div class="relative h-28 weapon-bg p-3 flex items-center justify-center">
+                            <div class="absolute top-0 left-0 right-0 h-0.5" style="background-color: ${skin.tierColor}"></div>
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    });
-});
+                            ${skin.hasVideo
+                                ? `<span class="absolute top-2 left-2 bg-val-red/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+                                    <i class="fa-solid fa-play text-[7px]"></i> VFX
+                                   </span>`
+                                : ''}
 
-function enterApp(user) {
-    state.user = user;
-    document.getElementById('header-user-info').textContent = `${user.name}#${user.tag} • ${user.region}`;
-    document.getElementById('shop-user-title').textContent = `${user.name}#${user.tag}`;
-    loginScreen.classList.add('hidden');
-    mainApp.classList.remove('hidden');
-    mainApp.classList.add('flex');
-    bottomNav.classList.remove('hidden');
-    startShopCountdown();
+                            ${isFav
+                                ? `<span class="absolute top-2 right-2 text-val-red text-xs"><i class="fa-solid fa-heart"></i></span>`
+                                : ''}
 
-    if (state.allSkins.length === 0) fetchSkins();
-    else if (state.activeTab === 'shop') renderDailyShop();
-}
+                            <img src="${skin.image}" alt="${skin.name}" loading="lazy"
+                                class="max-w-full max-h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)]">
+                        </div>
 
-async function fetchSkins() {
-    const countEl = document.getElementById('results-count');
-    countEl.textContent = 'Lade Valorant Skins...';
+                        <div class="p-2.5 border-t border-val-border/60 space-y-1">
+                            <h3 class="text-xs font-semibold text-white truncate">${skin.name}</h3>
 
-    try {
-        const res = await fetch('https://valorant-api.com/v1/weapons/skins?language=de-DE');
-        if (!res.ok) throw new Error('API nicht erreichbar');
+                            <div class="flex items-center justify-between text-[10px]">
+                                <span class="font-semibold truncate pr-1" style="color: ${skin.tierColor}">
+                                    ${skin.tierName.replace(' Edition', '')}
+                                </span>
 
-        const json = await res.json();
-        state.allSkins = (json.data || [])
-            .filter(s => s.displayIcon && !(s.displayName || '').toLowerCase().includes('standard') && !(s.displayName || '').toLowerCase().includes('random'))
-            .map(s => {
-                const tier = TIER_MAP[s.contentTierUuid] || { name: 'Standard / Battlepass', price: 0, color: '#8B9BB4' };
-                const hasVideo = (s.levels || []).some(l => l.streamedVideo) || (s.chromas || []).some(c => c.streamedVideo);
+                                <span class="font-display font-bold text-white shrink-0">
+                                    ${skin.price > 0 ? skin.price.toLocaleString('de-DE') + ' VP' : 'Pass'}
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
 
-                return {
-                    uuid: s.uuid,
-                    name: s.displayName || 'Unbekannter Skin',
-                    image: s.displayIcon,
-                    tierName: tier.name,
-                    tierColor: tier.color,
-                    price: tier.price,
-                    chromas: s.chromas || [],
-                    levels: s.levels || [],
-                    hasVideo
-                };
-            });
-
-        localStorage.setItem('val_skins_cache', JSON.stringify(state.allSkins));
-        applyFilters();
-        if (state.activeTab === 'shop') renderDailyShop();
-    } catch (err) {
-        const cached = localStorage.getItem('val_skins_cache');
-        if (cached) {
-            state.allSkins = JSON.parse(cached);
-            applyFilters();
-            countEl.textContent += ' (Offline-Daten)';
-            if (state.activeTab === 'shop') renderDailyShop();
-        } else {
-            countEl.textContent = 'Offline: Noch keine Skins gespeichert.';
+            loadMoreContainer.classList.toggle(
+                'hidden',
+                state.filteredSkins.length <= state.displayedCount
+            );
         }
-    }
-}
 
-function renderWeaponChips() {
-    const container = document.getElementById('weapon-chips');
+        // DETAIL MODAL & VIDEOS
+        function openSkinDetail(uuid) {
+            const skin = state.allSkins.find(s => s.uuid === uuid);
+            if (!skin) return;
 
-    container.innerHTML = WEAPON_LIST.map((w, i) => `
-        <button data-weapon="${w === 'Alle' ? 'all' : w}" class="weapon-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${i === 0 ? 'bg-val-red text-white border-val-red' : 'bg-val-card text-val-muted border-val-border hover:text-white'}">
-            ${w}
-        </button>
-    `).join('');
+            state.selectedSkin = skin;
+            stopVideo();
 
-    container.querySelectorAll('.weapon-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-            container.querySelectorAll('.weapon-chip').forEach(c => {
-                c.classList.remove('bg-val-red', 'text-white', 'border-val-red');
-                c.classList.add('bg-val-card', 'text-val-muted', 'border-val-border');
-            });
-            chip.classList.remove('bg-val-card', 'text-val-muted', 'border-val-border');
-            chip.classList.add('bg-val-red', 'text-white', 'border-val-red');
-            state.weaponFilter = chip.dataset.weapon;
-            state.displayedCount = 24;
-            applyFilters();
-        });
-    });
-}
+            document.getElementById('detail-title').textContent = skin.name;
 
-function applyFilters() {
-    let list = [...state.allSkins];
+            const tierEl = document.getElementById('detail-tier');
+            tierEl.textContent = skin.tierName;
+            tierEl.style.color = skin.tierColor;
 
-    if (state.activeTab === 'favorites') {
-        list = list.filter(s => state.favorites.includes(s.uuid));
-    }
+            document.getElementById('detail-price').textContent =
+                skin.price > 0 ? skin.price.toLocaleString('de-DE') : 'Battlepass / Spezial';
 
-    if (state.weaponFilter !== 'all') {
-        const wf = state.weaponFilter.toLowerCase();
-        if (wf === 'nahkampf') {
-            list = list.filter(s => /messer|klinge|axt|karambit|butterfly|schwert|knife|melee/i.test(s.name));
-        } else {
-            list = list.filter(s => s.name.toLowerCase().includes(wf));
-        }
-    }
+            detailImg.src = skin.image;
 
-    if (state.tierFilter !== 'all') list = list.filter(s => s.tierName === state.tierFilter);
-    if (state.onlyChromas) list = list.filter(s => s.chromas.length > 1);
-    if (state.onlyVideos) list = list.filter(s => s.hasVideo);
-    if (state.searchQuery) list = list.filter(s => s.name.toLowerCase().includes(state.searchQuery));
+            updateDetailFavIcon();
 
-    if (state.sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
-    if (state.sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
-    if (state.sortBy === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+            // CHROMAS
+            const chromasContainer = document.getElementById('detail-chromas');
 
-    state.filteredSkins = list;
-    renderSkins();
-}
+            chromasContainer.innerHTML = skin.chromas.map((c, idx) => {
+                const imgUrl = c.fullRender || c.displayIcon || skin.image;
+                const videoUrl = c.streamedVideo || '';
 
-function renderSkins() {
-    const grid = document.getElementById('skins-grid');
-    const countEl = document.getElementById('results-count');
-    const loadMoreContainer = document.getElementById('load-more-container');
+                return `
+                    <button onclick="selectChroma('${imgUrl}', '${videoUrl}', this)"
+                        class="chroma-btn flex items-center gap-2 bg-val-card border ${idx === 0
+                            ? 'border-val-red'
+                            : 'border-val-border'} px-3 py-2 rounded-xl text-xs text-white transition">
 
-    countEl.textContent = `${state.filteredSkins.length} Skins gefunden`;
+                        ${c.swatch
+                            ? `<img src="${c.swatch}" class="w-5 h-5 rounded-full border border-white/20">`
+                            : `<span class="w-4 h-4 rounded-full bg-val-red/60"></span>`}
 
-    if (state.filteredSkins.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-val-muted text-sm">Keine Skins gefunden.</div>`;
-        loadMoreContainer.classList.add('hidden');
-        return;
-    }
+                        <span class="max-w-[120px] truncate">
+                            ${c.displayName.split('(')[1]?.replace(')', '') || 'Standard'}
+                        </span>
 
-    const slice = state.filteredSkins.slice(0, state.displayedCount);
+                        ${videoUrl ? `<i class="fa-solid fa-play text-[9px] text-val-red"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
 
-    grid.innerHTML = slice.map(skin => {
-        const isFav = state.favorites.includes(skin.uuid);
-        return `
-            <article onclick="openSkinDetail('${skin.uuid}')" class="bg-val-card hover:bg-val-cardHover active:scale-[0.98] border border-val-border rounded-2xl overflow-hidden flex flex-col justify-between transition cursor-pointer">
-                <div class="relative h-28 weapon-bg p-3 flex items-center justify-center">
-                    <div class="absolute top-0 left-0 right-0 h-0.5" style="background-color: ${skin.tierColor}"></div>
-                    ${skin.hasVideo ? `<span class="absolute top-2 left-2 bg-val-red/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1"><i class="fa-solid fa-play text-[7px]"></i> VFX</span>` : ''}
-                    ${isFav ? `<span class="absolute top-2 right-2 text-val-red text-xs"><i class="fa-solid fa-heart"></i></span>` : ''}
-                    <img src="${skin.image}" alt="${skin.name}" loading="lazy" class="max-w-full max-h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)">
-                </div>
-                <div class="p-2.5 border-t border-val-border/60 space-y-1">
-                    <h3 class="text-xs font-semibold text-white truncate">${skin.name}</h3>
-                    <div class="flex items-center justify-between text-[10px]">
-                        <span class="font-semibold truncate pr-1" style="color: ${skin.tierColor}">${skin.tierName.replace(' Edition', '')}</span>
-                        <span class="font-display font-bold text-white shrink-0">${skin.price > 0 ? skin.price.toLocaleString('de-DE') + ' VP' : 'Pass'}</span>
+            // LEVELS
+            const levelsContainer = document.getElementById('detail-levels');
+
+            levelsContainer.innerHTML = skin.levels.map((l, idx) => `
+                <div class="bg-val-card border border-val-border rounded-xl p-3 flex items-center justify-between gap-2">
+
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-bold text-white truncate">
+                            Stufe ${idx + 1}: ${l.displayName.replace(skin.name, '').trim() || 'Basis-Version'}
+                        </p>
+
+                        <p class="text-[10px] text-val-muted">
+                            ${l.levelItem
+                                ? l.levelItem.replace('EEquippableSkinLevelItem::', '')
+                                : (idx === 0 ? 'Standard-Ausführung' : 'Upgrade (10 Radianite)')}
+                        </p>
                     </div>
+
+                    ${l.streamedVideo
+                        ? `<button onclick="playVideo('${l.streamedVideo}')"
+                            class="shrink-0 bg-val-red hover:bg-red-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-play text-[9px]"></i> Video
+                           </button>`
+                        : `<span class="text-[10px] text-val-muted shrink-0">Kein Video</span>`}
                 </div>
-            </article>
-        `;
-    }).join('');
+            `).join('');
 
-    loadMoreContainer.classList.toggle('hidden', state.filteredSkins.length <= state.displayedCount);
-}
-
-function openSkinDetail(uuid) {
-    const skin = state.allSkins.find(s => s.uuid === uuid);
-    if (!skin) return;
-
-    state.selectedSkin = skin;
-    stopVideo();
-
-    document.getElementById('detail-title').textContent = skin.name;
-    const tierEl = document.getElementById('detail-tier');
-    tierEl.textContent = skin.tierName;
-    tierEl.style.color = skin.tierColor;
-    document.getElementById('detail-price').textContent = skin.price > 0 ? skin.price.toLocaleString('de-DE') : 'Battlepass / Spezial';
-    detailImg.src = skin.image;
-
-    updateDetailFavIcon();
-
-    const chromasContainer = document.getElementById('detail-chromas');
-    chromasContainer.innerHTML = skin.chromas.map((c, idx) => {
-        const imgUrl = c.fullRender || c.displayIcon || skin.image;
-        const videoUrl = c.streamedVideo || '';
-        const chromaName = (c.displayName || '').split('(')[1]?.replace(')', '') || 'Standard';
-
-        return `
-            <button onclick="selectChroma('${imgUrl}', '${videoUrl}', this)" class="chroma-btn flex items-center gap-2 bg-val-card border ${idx === 0 ? 'border-val-red' : 'border-val-border'} px-3 py-2 rounded-xl text-xs text-white transition">
-                ${c.swatch ? `<img src="${c.swatch}" class="w-5 h-5 rounded-full border border-white/20">` : `<span class="w-4 h-4 rounded-full bg-val-red/60"></span>`}
-                <span class="max-w-[120px] truncate">${chromaName}</span>
-                ${videoUrl ? `<i class="fa-solid fa-play text-[9px] text-val-red"></i>` : ''}
-            </button>
-        `;
-    }).join('');
-
-    const levelsContainer = document.getElementById('detail-levels');
-    levelsContainer.innerHTML = skin.levels.map((l, idx) => `
-        <div class="bg-val-card border border-val-border rounded-xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-                <p class="text-[11px] font-bold text-white truncate">Stufe ${idx + 1}: ${(l.displayName || '').replace(skin.name, '').trim() || 'Basis-Version'}</p>
-                <p class="text-[10px] text-val-muted">${l.levelItem ? l.levelItem.replace('EEquippableSkinLevelItem::', '') : (idx === 0 ? 'Standard-Ausführung' : 'Upgrade (10 Radianite)')}</p>
-            </div>
-            ${l.streamedVideo ? `
-                <button onclick="playVideo('${l.streamedVideo}')" class="shrink-0 bg-val-red hover:bg-red-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-play text-[9px]"></i> Video
-                </button>
-            ` : `<span class="text-[10px] text-val-muted shrink-0">Kein Video</span>`}
-        </div>
-    `).join('');
-
-    detailModal.classList.remove('hidden');
-}
-
-function selectChroma(imgUrl, videoUrl, btn) {
-    stopVideo();
-    detailImg.src = imgUrl;
-    document.querySelectorAll('.chroma-btn').forEach(b => b.classList.replace('border-val-red', 'border-val-border'));
-    btn.classList.replace('border-val-border', 'border-val-red');
-    if (videoUrl) playVideo(videoUrl);
-}
-
-function playVideo(url) {
-    detailImg.classList.add('hidden');
-    detailVideo.src = url;
-    detailVideo.classList.remove('hidden');
-    closeVideoBtn.classList.remove('hidden');
-    detailVideo.play().catch(() => {});
-}
-
-function stopVideo() {
-    detailVideo.pause();
-    detailVideo.src = '';
-    detailVideo.classList.add('hidden');
-    closeVideoBtn.classList.add('hidden');
-    detailImg.classList.remove('hidden');
-}
-
-function closeDetailModal() {
-    stopVideo();
-    detailModal.classList.add('hidden');
-}
-
-function toggleFavorite(uuid) {
-    const idx = state.favorites.indexOf(uuid);
-    if (idx === -1) state.favorites.push(uuid);
-    else state.favorites.splice(idx, 1);
-
-    localStorage.setItem('val_favs', JSON.stringify(state.favorites));
-    updateDetailFavIcon();
-    updateFavBadge();
-
-    if (state.activeTab === 'favorites') applyFilters();
-    else renderSkins();
-}
-
-function updateDetailFavIcon() {
-    if (!state.selectedSkin) return;
-    const isFav = state.favorites.includes(state.selectedSkin.uuid);
-    const btn = document.getElementById('detail-fav-btn');
-    btn.innerHTML = isFav ? '<i class="fa-solid fa-heart text-val-red"></i>' : '<i class="fa-regular fa-heart"></i>';
-}
-
-function updateFavBadge() {
-    const badge = document.getElementById('fav-count-badge');
-    badge.textContent = state.favorites.length;
-    badge.classList.toggle('hidden', state.favorites.length === 0);
-}
-
-let shopTimerInterval = null;
-
-function hashString(str) {
-    let hash = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-        hash ^= str.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-    }
-    return hash >>> 0;
-}
-
-function renderDailyShop() {
-    const shopGrid = document.getElementById('shop-grid');
-    const pool = state.allSkins.filter(s => s.price > 0);
-
-    if (pool.length < 4) {
-        shopGrid.innerHTML = `<div class="col-span-full text-center py-8 text-val-muted text-sm">Lade Shop-Angebote...</div>`;
-        return;
-    }
-
-    const now = new Date();
-    const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-    const userKey = state.user ? `${state.user.name}#${state.user.tag}`.toLowerCase() : 'gast#demo';
-    let seed = hashString(`${userKey}-${today}`);
-
-    const picks = [];
-    const used = new Set();
-    let attempts = 0;
-
-    while (picks.length < 4 && attempts < 200) {
-        seed = Math.imul(seed ^ (seed >>> 15), 2246822507) >>> 0;
-        const idx = seed % pool.length;
-        if (!used.has(idx)) {
-            used.add(idx);
-            picks.push(pool[idx]);
+            detailModal.classList.remove('hidden');
         }
-        attempts++;
-    }
 
-    shopGrid.innerHTML = picks.map(skin => `
-        <article onclick="openSkinDetail('${skin.uuid}')" class="bg-val-card hover:bg-val-cardHover active:scale-[0.98] border border-val-border rounded-2xl overflow-hidden flex flex-col justify-between transition cursor-pointer shadow-lg">
-            <div class="relative h-36 weapon-bg p-4 flex items-center justify-center">
-                <div class="absolute top-0 left-0 right-0 h-1" style="background-color: ${skin.tierColor}"></div>
-                <img src="${skin.image}" alt="${skin.name}" class="max-w-full max-h-full object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.6)]">
-                <span class="absolute bottom-2.5 right-2.5 bg-val-dark/90 border border-val-border px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs font-display font-bold text-white">
-                    <span class="w-3.5 h-3.5 rounded-full bg-white text-val-dark flex items-center justify-center text-[8px] font-black">V</span>
-                    ${skin.price.toLocaleString('de-DE')}
-                </span>
-            </div>
-            <div class="p-3.5 border-t border-val-border/60 flex items-center justify-between gap-2">
-                <div class="truncate">
-                    <p class="text-[10px] font-semibold uppercase tracking-wider" style="color: ${skin.tierColor}">${skin.tierName}</p>
-                    <h3 class="text-sm font-semibold text-white truncate">${skin.name}</h3>
-                </div>
-                <i class="fa-solid fa-chevron-right text-val-muted text-xs shrink-0"></i>
-            </div>
-        </article>
-    `).join('');
-}
+        function selectChroma(imgUrl, videoUrl, btn) {
+            stopVideo();
 
-function startShopCountdown() {
-    if (shopTimerInterval) clearInterval(shopTimerInterval);
+            detailImg.src = imgUrl;
 
-    const update = () => {
-        const now = new Date();
-        const tomorrow = new Date(now);
-        tomorrow.setHours(24, 0, 0, 0);
-        const diff = Math.max(0, tomorrow - now);
+            document.querySelectorAll('.chroma-btn').forEach(b => {
+                b.classList.replace('border-val-red', 'border-val-border');
+            });
 
-        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
-        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            btn.classList.replace('border-val-border', 'border-val-red');
 
-        const el = document.getElementById('shop-countdown');
-        if (el) el.textContent = `${h}:${m}:${s}`;
-    };
+            if (videoUrl) {
+                playVideo(videoUrl);
+            }
+        }
 
-    update();
-    shopTimerInterval = setInterval(update, 1000);
-}
+        function playVideo(url) {
+            detailImg.classList.add('hidden');
+            detailVideo.src = url;
+            detailVideo.classList.remove('hidden');
+            closeVideoBtn.classList.remove('hidden');
+            detailVideo.play().catch(() => {});
+        }
 
-// PWA: Service Worker registrieren
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js')
-            .catch(error => console.error('Service Worker Fehler:', error));
-    });
-}
-</script>
+        function stopVideo() {
+            detailVideo.pause();
+            detailVideo.src = '';
+            detailVideo.classList.add('hidden');
+            closeVideoBtn.classList.add('hidden');
+            detailImg.classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            stopVideo();
+            detailModal.classList.add('hidden');
+        }
+
+        // FAVORITEN
+        function toggleFavorite(uuid) {
+            const idx = state.favorites.indexOf(uuid);
+
+            if (idx === -1) {
+                state.favorites.push(uuid);
+            } else {
+                state.favorites.splice(idx, 1);
+            }
+
+            localStorage.setItem('val_favs', JSON.stringify(state.favorites));
+
+            updateDetailFavIcon();
+            updateFavBadge();
+
+            if (state.activeTab === 'favorites') {
+                applyFilters();
+            } else {
+                renderSkins();
+            }
+        }
+
+        function updateDetailFavIcon() {
+            if (!state.selectedSkin) return;
+
+            const isFav = state.favorites.includes(state.selectedSkin.uuid);
+            const btn = document.getElementById('detail-fav-btn');
+
+            btn.innerHTML = isFav
+                ? '<i class="fa-solid fa-heart text-val-red"></i>'
+                : '<i class="fa-regular fa-heart"></i>';
+        }
+
+        function updateFavBadge() {
+            const badge = document.getElementById('fav-count-badge');
+
+            badge.textContent = state.favorites.length;
+            badge.classList.toggle('hidden', state.favorites.length === 0);
+        }
+
+        // TÄGLICHER SHOP
+        let shopTimerInterval = null;
+
+        function hashString(str) {
+            let hash = 2166136261;
+
+            for (let i = 0; i < str.length; i++) {
+                hash ^= str.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            return hash >>> 0;
+        }
+
+        function renderDailyShop() {
+            const shopGrid = document.getElementById('shop-grid');
+            const pool = state.allSkins.filter(s => s.price > 0);
+
+            if (pool.length < 4) {
+                shopGrid.innerHTML = `
+                    <div class="col-span-full text-center py-8 text-val-muted text-sm">
+                        Lade Shop-Angebote...
+                    </div>
+                `;
+                return;
+            }
+
+            const today = new Date().toISOString().slice(0, 10);
+            const userKey = state.user
+                ? `${state.user.name}#${state.user.tag}`.toLowerCase()
+                : 'gast#demo';
+
+            let seed = hashString(`${userKey}-${today}`);
+
+            const picks = [];
+            const used = new Set();
+            let attempts = 0;
+
+            while (picks.length < 4 && attempts < 200) {
+                seed = Math.imul(seed ^ (seed >>> 15), 2246822507) >>> 0;
+
+                const idx = seed % pool.length;
+
+                if (!used.has(idx)) {
+                    used.add(idx);
+                    picks.push(pool[idx]);
+                }
+
+                attempts++;
+            }
+
+            shopGrid.innerHTML = picks.map(skin => `
+                <article onclick="openSkinDetail('${skin.uuid}')"
+                    class="bg-val-card hover:bg-val-cardHover active:scale-[0.98] border border-val-border rounded-2xl overflow-hidden flex flex-col justify-between transition cursor-pointer shadow-lg">
+
+                    <div class="relative h-36 weapon-bg p-4 flex items-center justify-center">
+                        <div class="absolute top-0 left-0 right-0 h-1" style="background-color: ${skin.tierColor}"></div>
+
+                        <img src="${skin.image}" alt="${skin.name}"
+                            class="max-w-full max-h-full object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.6)]">
+
+                        <span class="absolute bottom-2.5 right-2.5 bg-val-dark/90 border border-val-border px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs font-display font-bold text-white">
+                            <span class="w-3.5 h-3.5 rounded-full bg-white text-val-dark flex items-center justify-center text-[8px] font-black">V</span>
+                            ${skin.price.toLocaleString('de-DE')}
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 border-t border-val-border/60 flex items-center justify-between gap-2">
+                        <div class="truncate">
+                            <p class="text-[10px] font-semibold uppercase tracking-wider" style="color: ${skin.tierColor}">
+                                ${skin.tierName}
+                            </p>
+
+                            <h3 class="text-sm font-semibold text-white truncate">${skin.name}</h3>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right text-val-muted text-xs shrink-0"></i>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function startShopCountdown() {
+            if (shopTimerInterval) {
+                clearInterval(shopTimerInterval);
+            }
+
+            const update = () => {
+                const now = new Date();
+                const tomorrow = new Date(now);
+
+                tomorrow.setHours(24, 0, 0, 0);
+
+                const diff = Math.max(0, tomorrow - now);
+
+                const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+                const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+                const el = document.getElementById('shop-countdown');
+
+                if (el) {
+                    el.textContent = `${h}:${m}:${s}`;
+                }
+            };
+
+            update();
+            shopTimerInterval = setInterval(update, 1000);
+        }
+    </script>
 </body>
 </html>
